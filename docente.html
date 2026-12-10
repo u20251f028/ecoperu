@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecohuellero Perú — Vista Docente</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="docente.html" class="brand-box" aria-label="Ecohuellero Perú - Inicio">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#E4F0E5" stroke="#1B5E20" stroke-width="3"/>
+          <path d="M22 44C22 28 34 18 48 18C48 32 38 44 22 44Z" fill="#2E7D32" stroke="#141714" stroke-width="2.5"/>
+          <path d="M22 44L39 27" stroke="#FAF3E3" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="22" r="4" fill="#F57C00" stroke="#141714" stroke-width="2"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Ecohuellero Perú</span>
+          <span class="brand-subtitle">Movilidad Sostenible Universitaria</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="Selector de rol universitario">
+        <a href="estudiante.html" class="nav-link" >
+          <span>Estudiante</span>
+          
+        </a>
+        <a href="docente.html" class="nav-link" aria-current="page">
+          <span>Docente</span>
+          <span class="nav-pill">Vista Docente</span>
+        </a>
+        <a href="administrativos.html" class="nav-link" >
+          <span>Administrativos</span>
+          
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="btnOpenProfile" aria-haspopup="dialog">
+          <span aria-hidden="true">&#128100;</span>
+          <span>Perfil</span>
+        </button>
+        <button type="button" class="btn-header" id="btnOpenLogout" aria-haspopup="dialog">
+          <span aria-hidden="true">&#10140;</span>
+          <span>Salir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="teacher-container">
+    <div id="globalLiveRegion" class="live-banner" role="status" aria-live="polite"></div>
+
+    <h1>Panel Docente — Rutas de Bajo Impacto al Campus</h1>
+
+    <div class="welcome-strip" role="region" aria-label="Resumen ecológico docente">
+      <span><strong>Bienvenido, Prof. Carlos Mendoza</strong></span>
+      <span class="welcome-divider" aria-hidden="true"></span>
+      <span>Ahorro acumulado: <strong id="teacherCo2Total">84.5 kg CO₂</strong> (<span id="teacherTreesCount">Equivale a 4 árboles plantados</span>)</span>
+    </div>
+
+    <!-- 1. Tarjeta de Ruta Adecuada con Imagen Ilustrada al Costado -->
+    <section aria-labelledby="adequate-route-heading" style="margin-bottom:28px;">
+      <h2 id="adequate-route-heading">Tarjeta de Ruta Adecuada</h2>
+
+      <div class="teacher-route-grid">
+        <article class="teacher-route-info">
+          <h3>Ruta Recomendada: Corredor Verde Universitaria</h3>
+          <ul class="teacher-route-list">
+            <li><strong>Origen:</strong> Av. Universitaria / San Miguel → Campus Principal</li>
+            <li><strong>Distancia:</strong> 6.2 km &nbsp;|&nbsp; <strong>Tiempo estimado:</strong> 22 min</li>
+            <li><strong>Medio sugerido:</strong> Bicicleta / Ciclovía Universitaria</li>
+            <li><strong>Reducción de CO₂:</strong> 1.4 kg CO₂ por trayecto (82% menos que auto)</li>
+          </ul>
+          <button type="button" class="btn-orange" id="btnLogRecommendedRoute">
+            Registrar Trayecto de Hoy (+1.4 kg CO₂)
+          </button>
+        </article>
+
+        <figure class="teacher-photo-figure">
+          <img
+            src="assets/ruta-docente.jpg"
+            alt="Mapa ilustrado sobre fondo amarillo que traza caminos marrones hacia el campus universitario con un pin rojo de ubicación central, áreas verdes arboladas, lagunas, brújula, binoculares y mochila de viaje"
+          >
+          <figcaption>Ruta Sugerida - Mapa de Acceso al Campus</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Historial de Rutas Docentes -->
+    <section aria-labelledby="teacher-history-heading">
+      <div class="history-header">
+        <h2 id="teacher-history-heading" style="margin:0;">Historial de Rutas Docentes</h2>
+        <span class="badge-neutral" id="teacherTripCounter">Total: 18 recorridos registrados este ciclo</span>
+      </div>
+
+      <ul class="history-list" id="teacherHistoryList">
+        <li class="history-row">
+          <strong>10 Dic 2026</strong>
+          <span>Bicicleta Eléctrica</span>
+          <span>6.2 km</span>
+          <div><span class="badge-green">Ahorro: +1.4 kg CO₂</span></div>
+          <div><span class="badge-neutral">Confirmado</span></div>
+        </li>
+        <li class="history-row">
+          <strong>08 Dic 2026</strong>
+          <span>Caminata + Bus</span>
+          <span>4.5 km</span>
+          <div><span class="badge-green">Ahorro: +1.0 kg CO₂</span></div>
+          <div><span class="badge-neutral">Confirmado</span></div>
+        </li>
+        <li class="history-row">
+          <strong>05 Dic 2026</strong>
+          <span>Auto Compartido (3 personas)</span>
+          <span>8.0 km</span>
+          <div><span class="badge-green">Ahorro: +0.7 kg CO₂</span></div>
+          <div><span class="badge-neutral">Confirmado</span></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 3. Barra Fija Inferior de Dictado por Voz -->
+  <section class="voice-dock" aria-label="Dictado de Voz — Registro Rápido">
+    <div class="voice-dock-inner">
+      <div class="mic-group">
+        <button type="button" class="btn-mic" id="btnVoiceMic" aria-pressed="false" aria-label="Activar micrófono para dictar ruta">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="11" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0"/>
+            <line x1="12" y1="17" x2="12" y2="22"/>
+            <line x1="8" y1="22" x2="16" y2="22"/>
+          </svg>
+        </button>
+        <div>
+          <strong>Dictado por Voz (Web Speech API)</strong>
+          <div id="voiceStatusText" role="status" aria-live="polite">Micrófono listo: presione para dictar ruta</div>
+        </div>
+      </div>
+
+      <form class="manual-voice-form" id="manualRouteForm">
+        <label for="manualRouteInput" style="font-weight:600;">Ejemplo: "Registrar ruta de hoy en bicicleta, 5 km"</label>
+        <input
+          type="text"
+          id="manualRouteInput"
+          class="manual-voice-input"
+          placeholder="Ingresar ruta manualmente (ej. Caminata 3 km)"
+          aria-label="Ingresar o dictar nueva ruta"
+        >
+        <button type="submit" class="btn-orange">
+          <span aria-hidden="true">&#127908;</span>
+          <span>Guardar Ruta</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal Perfil -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="profileModalTitle">Perfil Universitario — Docente</h2>
+        <button type="button" class="btn-header" id="btnCloseProfile" aria-label="Cerrar ventana de perfil">Cerrar</button>
+      </div>
+      <p><strong>Nombre:</strong> Prof. Carlos Mendoza Ríos</p>
+      <p><strong>Código institucional:</strong> DOC-08421</p>
+      <p><strong>Unidad / Campus:</strong> Departamento Académico de Ciencias — Campus Lima</p>
+      <p><strong>Impacto ecológico acumulado:</strong> 84.5 kg CO₂ ahorrados (4 árboles equivalentes)</p>
+      <div class="button-row">
+        <button type="button" class="btn-green" id="btnConfirmProfile">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Salir -->
+  <div class="modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="logoutModalTitle">Cerrar sesión en Ecohuellero Perú</h2>
+        <button type="button" class="btn-header" id="btnCloseLogout" aria-label="Cancelar cierre de sesión">Cerrar</button>
+      </div>
+      <p>¿Deseas finalizar tu sesión actual como <strong>Prof. Carlos Mendoza Ríos</strong> (Docente)? Tu progreso ecológico guardado permanecerá seguro.</p>
+      <div class="button-row">
+        <button type="button" class="btn-orange" id="btnConfirmLogout">Confirmar salida</button>
+        <button type="button" class="btn-outline" id="btnCancelLogout">Continuar en la plataforma</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initCommonModals() {
+      const profileModal = document.getElementById('profileModal');
+      const logoutModal = document.getElementById('logoutModal');
+      const btnOpenProfile = document.getElementById('btnOpenProfile');
+      const btnOpenLogout = document.getElementById('btnOpenLogout');
+      let lastTrigger = null;
+
+      function openDialog(dialog, trigger) {
+        lastTrigger = trigger;
+        dialog.hidden = false;
+        const focusable = dialog.querySelector('button');
+        if (focusable) focusable.focus();
+      }
+
+      function closeDialog(dialog) {
+        dialog.hidden = true;
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      btnOpenProfile.addEventListener('click', () => openDialog(profileModal, btnOpenProfile));
+      document.getElementById('btnCloseProfile').addEventListener('click', () => closeDialog(profileModal));
+      document.getElementById('btnConfirmProfile').addEventListener('click', () => closeDialog(profileModal));
+
+      btnOpenLogout.addEventListener('click', () => openDialog(logoutModal, btnOpenLogout));
+      document.getElementById('btnCloseLogout').addEventListener('click', () => closeDialog(logoutModal));
+      document.getElementById('btnCancelLogout').addEventListener('click', () => closeDialog(logoutModal));
+      document.getElementById('btnConfirmLogout').addEventListener('click', () => {
+        closeDialog(logoutModal);
+        const live = document.getElementById('globalLiveRegion');
+        if (live) {
+          live.textContent = 'Sesión cerrada correctamente. Gracias por reducir tu huella de carbono en Ecohuellero Perú.';
+        }
+      });
+
+      [profileModal, logoutModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeDialog(modal);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!profileModal.hidden) closeDialog(profileModal);
+          if (!logoutModal.hidden) closeDialog(logoutModal);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function initTeacherPage() {
+      const live = document.getElementById('globalLiveRegion');
+      const historyList = document.getElementById('teacherHistoryList');
+      const co2TotalEl = document.getElementById('teacherCo2Total');
+      const treesCountEl = document.getElementById('teacherTreesCount');
+      const tripCounterEl = document.getElementById('teacherTripCounter');
+
+      let totalCo2 = 84.5;
+      let totalTrips = 18;
+
+      function updateMetrics() {
+        co2TotalEl.textContent = totalCo2.toFixed(1) + ' kg CO₂';
+        const trees = Math.max(1, Math.round(totalCo2 / 21));
+        treesCountEl.textContent = 'Equivale a ' + trees + (trees === 1 ? ' árbol plantado' : ' árboles plantados');
+        tripCounterEl.textContent = 'Total: ' + totalTrips + ' recorridos registrados este ciclo';
+      }
+
+      function prependHistoryEntry(dateStr, modeStr, distKm, savedCo2) {
+        const li = document.createElement('li');
+        li.className = 'history-row';
+        li.innerHTML =
+          '<strong>' + dateStr + '</strong>' +
+          '<span>' + modeStr + '</span>' +
+          '<span>' + distKm.toFixed(1) + ' km</span>' +
+          '<div><span class="badge-green">Ahorro: +' + savedCo2.toFixed(1) + ' kg CO₂</span></div>' +
+          '<div><span class="badge-neutral">Confirmado</span></div>';
+        historyList.prepend(li);
+
+        totalCo2 += savedCo2;
+        totalTrips += 1;
+        updateMetrics();
+        live.textContent = 'Nueva ruta registrada: ' + modeStr + ' (' + distKm.toFixed(1) + ' km), ahorro de +' + savedCo2.toFixed(1) + ' kg CO₂.';
+      }
+
+      // Botón registrar trayecto recomendado de hoy
+      document.getElementById('btnLogRecommendedRoute').addEventListener('click', () => {
+        prependHistoryEntry('10 Dic 2026', 'Bicicleta / Ciclovía Universitaria', 6.2, 1.4);
+      });
+
+      // Interpretador de comandos por voz o texto
+      function parseAndSaveCommand(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+
+        const lower = text.toLowerCase();
+        // Extraer kilómetros
+        const distMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:km|kil[oó]metros?)?/);
+        const distKm = distMatch ? parseFloat(distMatch[1].replace(',', '.')) : 4.5;
+
+        // Identificar modalidad y factor de ahorro frente a auto (192 g/km)
+        let mode = 'Bicicleta';
+        let factorSavedKgPerKm = 0.192;
+
+        if (lower.includes('caminat') || lower.includes('caminar') || lower.includes('pie')) {
+          mode = 'Caminata';
+          factorSavedKgPerKm = 0.192;
+        } else if (lower.includes('eléctric') || lower.includes('electric') || lower.includes('scooter')) {
+          mode = 'Bicicleta Eléctrica';
+          factorSavedKgPerKm = 0.177;
+        } else if (lower.includes('bus') || lower.includes('público') || lower.includes('publico') || lower.includes('corredor')) {
+          mode = 'Caminata + Bus';
+          factorSavedKgPerKm = 0.127;
+        } else if (lower.includes('compartido') || lower.includes('carpool')) {
+          mode = 'Auto Compartido (3 personas)';
+          factorSavedKgPerKm = 0.097;
+        } else if (lower.includes('bici')) {
+          mode = 'Bicicleta';
+          factorSavedKgPerKm = 0.192;
+        }
+
+        const savedCo2 = Math.max(0.2, distKm * factorSavedKgPerKm);
+        prependHistoryEntry('10 Dic 2026', mode, distKm, savedCo2);
+      }
+
+      // Formulario manual de respaldo
+      const manualForm = document.getElementById('manualRouteForm');
+      const manualInput = document.getElementById('manualRouteInput');
+      manualForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!manualInput.value.trim()) {
+          live.textContent = 'Por favor escribe o dicta una ruta antes de guardar.';
+          manualInput.focus();
+          return;
+        }
+        parseAndSaveCommand(manualInput.value);
+        manualInput.value = '';
+      });
+
+      // Web Speech API (es-PE)
+      const btnMic = document.getElementById('btnVoiceMic');
+      const voiceStatus = document.getElementById('voiceStatusText');
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'es-PE';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        btnMic.addEventListener('click', () => {
+          try {
+            recognition.start();
+            btnMic.classList.add('listening');
+            btnMic.setAttribute('aria-pressed', 'true');
+            voiceStatus.textContent = 'Escuchando... dicta tu ruta (ej. "Bicicleta 5 km")';
+          } catch (err) {
+            voiceStatus.textContent = 'El micrófono ya está activo.';
+          }
+        });
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          manualInput.value = transcript;
+          voiceStatus.textContent = 'Dictado reconocido: "' + transcript + '"';
+          parseAndSaveCommand(transcript);
+          manualInput.value = '';
+        };
+
+        recognition.onerror = () => {
+          voiceStatus.textContent = 'No se detectó audio. Usa el campo manual a la derecha.';
+        };
+
+        recognition.onend = () => {
+          btnMic.classList.remove('listening');
+          btnMic.setAttribute('aria-pressed', 'false');
+        };
+      } else {
+        btnMic.addEventListener('click', () => {
+          voiceStatus.textContent = 'Tu navegador no soporta micrófono directo; escribe tu ruta en el campo lateral.';
+          manualInput.focus();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

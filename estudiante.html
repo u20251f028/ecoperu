@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecohuellero Perú — Vista Estudiante</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="estudiante.html" class="brand-box" aria-label="Ecohuellero Perú - Inicio">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#E4F0E5" stroke="#1B5E20" stroke-width="3"/>
+          <path d="M22 44C22 28 34 18 48 18C48 32 38 44 22 44Z" fill="#2E7D32" stroke="#141714" stroke-width="2.5"/>
+          <path d="M22 44L39 27" stroke="#FAF3E3" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="22" r="4" fill="#F57C00" stroke="#141714" stroke-width="2"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Ecohuellero Perú</span>
+          <span class="brand-subtitle">Movilidad Sostenible Universitaria</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="Selector de rol universitario">
+        <a href="estudiante.html" class="nav-link" aria-current="page">
+          <span>Estudiante</span>
+          <span class="nav-pill">Vista Estudiante</span>
+        </a>
+        <a href="docente.html" class="nav-link" >
+          <span>Docente</span>
+          
+        </a>
+        <a href="administrativos.html" class="nav-link" >
+          <span>Administrativos</span>
+          
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header" id="btnOpenProfile" aria-haspopup="dialog">
+          <span aria-hidden="true">&#128100;</span>
+          <span>Perfil</span>
+        </button>
+        <button type="button" class="btn-header" id="btnOpenLogout" aria-haspopup="dialog">
+          <span aria-hidden="true">&#10140;</span>
+          <span>Salir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="student-container">
+    <div id="globalLiveRegion" class="live-banner" role="status" aria-live="polite"></div>
+
+    <section aria-labelledby="student-page-title">
+      <h1 id="student-page-title">Panel Estudiante — Tu Ruta Verde al Campus</h1>
+      <p>Ahorro personal acumulado: <strong id="studentCo2Total">18.4 kg CO₂</strong></p>
+
+      <!-- 1. Botón CTA Naranja Principal -->
+      <button type="button" class="btn-orange cta-hero-btn" id="btnToggleAnalysis" aria-expanded="false" aria-controls="routeAnalysisPanel">
+        <span>Análisis de cómo llegar a la universidad: qué movilidad, caminando o bici debes tomar para reducir huella de carbono</span>
+        <span aria-hidden="true" id="analysisChevron">&#9660;</span>
+      </button>
+
+      <!-- Panel Desplegable Comparativo de 3 Opciones -->
+      <div id="routeAnalysisPanel" class="analysis-panel" hidden>
+        <h2>Comparativa en Tiempo Real hacia el Campus</h2>
+        <p>Elige una alternativa ecológica para actualizar tu ruta recomendada frente al auto particular (0.84 kg CO₂):</p>
+        <div class="route-options-grid" role="group" aria-label="Opciones de transporte sostenible">
+          <article class="route-option-card selected" data-route-id="bici">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <strong>1. Bicicleta por Ciclovía Universitaria (4.4 km)</strong>
+              <span class="badge-green">Ahorro: 0.84 kg CO₂</span>
+            </div>
+            <p style="margin:0;">Tiempo estimado: <strong>12 min</strong> | Calorías quemadas: <strong>110 kcal</strong></p>
+            <div>
+              <button type="button" class="btn-green btn-select-route" data-mode="Bicicleta por Ciclovía Universitaria" data-origin="Paradero Plaza San Miguel" data-dist="4.4 km" data-time="12 min" data-co2="0.84 kg CO₂">Seleccionar esta ruta</button>
+            </div>
+          </article>
+
+          <article class="route-option-card" data-route-id="caminata">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <strong>2. Caminata Directa por Sendero Verde (3.2 km)</strong>
+              <span class="badge-green">Ahorro: 0.61 kg CO₂</span>
+            </div>
+            <p style="margin:0;">Tiempo estimado: <strong>28 min</strong> | Calorías quemadas: <strong>145 kcal</strong></p>
+            <div>
+              <button type="button" class="btn-outline btn-select-route" data-mode="Caminata Directa Sendero Verde" data-origin="Óvalo La Marina / Parque" data-dist="3.2 km" data-time="28 min" data-co2="0.61 kg CO₂">Seleccionar esta ruta</button>
+            </div>
+          </article>
+
+          <article class="route-option-card" data-route-id="bus">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <strong>3. Bus Alimentador + Caminata Corta (5.1 km)</strong>
+              <span class="badge-green">Ahorro: 0.56 kg CO₂</span>
+            </div>
+            <p style="margin:0;">Tiempo estimado: <strong>20 min</strong> | Calorías quemadas: <strong>55 kcal</strong></p>
+            <div>
+              <button type="button" class="btn-outline btn-select-route" data-mode="Bus Alimentador + Caminata" data-origin="Estación Central / Corredor" data-dist="5.1 km" data-time="20 min" data-co2="0.56 kg CO₂">Seleccionar esta ruta</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tarjeta de Ruta Recomendada (Lado a Lado con Ilustración SVG) -->
+    <section class="card card-green-border" style="margin-top:22px;" aria-labelledby="rec-route-heading">
+      <h2 id="rec-route-heading">Tarjeta de Ruta Recomendada</h2>
+      <div class="route-split">
+        <div>
+          <p><strong>Modalidad óptima:</strong> <span id="recRouteMode">Bicicleta por Ciclovía Universitaria</span></p>
+          <p><strong>Punto de origen:</strong> <span id="recRouteOrigin">Paradero Plaza San Miguel</span></p>
+          <p><strong>Distancia y tiempo:</strong> <span id="recRouteDistTime">4.4 km — 12 min</span></p>
+          <p><span class="badge-green">Reducción: <span id="recRouteCo2">0.84 kg CO₂</span> por viaje</span></p>
+        </div>
+
+        <figure class="route-map-box" style="margin:0;">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Mapa vectorial del trayecto ecológico desde el punto de origen hasta el Campus Universitario">
+            <rect width="320" height="220" rx="12" fill="#E4F0E5"/>
+            <!-- Áreas verdes -->
+            <circle cx="65" cy="55" r="36" fill="#A5D6A7"/>
+            <circle cx="255" cy="165" r="42" fill="#A5D6A7"/>
+            <rect x="20" y="145" width="75" height="50" rx="12" fill="#C8E6C9"/>
+            <!-- Ciclovía trazada -->
+            <path d="M 45 170 Q 110 155, 145 110 T 268 48" fill="none" stroke="#1B5E20" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 45 170 Q 110 155, 145 110 T 268 48" fill="none" stroke="#FAF3E3" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+            <!-- Punto Origen -->
+            <circle cx="45" cy="170" r="12" fill="#F57C00" stroke="#141714" stroke-width="3"/>
+            <text x="22" y="205" fill="#141714" font-size="18" font-weight="bold">Origen</text>
+            <!-- Punto Intermedio -->
+            <circle cx="152" cy="104" r="8" fill="#2E7D32" stroke="#141714" stroke-width="2.5"/>
+            <text x="112" y="88" fill="#141714" font-size="18" font-weight="bold">Ciclovía</text>
+            <!-- Destino Campus -->
+            <rect x="246" y="24" width="44" height="36" rx="8" fill="#1B5E20" stroke="#141714" stroke-width="2.5"/>
+            <text x="210" y="18" fill="#141714" font-size="18" font-weight="bold">Campus</text>
+          </svg>
+          <figcaption style="margin-top:8px; font-weight:600;">Mapa del corredor verde universitario</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Bloque "IA sugiere rutinas diarias" -->
+    <section class="card" aria-labelledby="ai-routine-heading">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2 id="ai-routine-heading" style="margin:0;">IA sugiere rutinas diarias</h2>
+        <button type="button" class="btn-outline" id="btnNextAiRoutine">Otra sugerencia IA</button>
+      </div>
+
+      <div class="ai-routine-box">
+        <p style="margin-top:0;"><strong>Sugerencia del día:</strong> <span id="aiRoutineText">Salir a las 07:15 AM desde Plaza San Miguel usando la ciclovía Av. Universitaria para evitar hora punta.</span></p>
+        <p style="margin-bottom:0;"><strong>Detalle operativo:</strong> Horario <span id="aiRoutineTime">07:15</span> | Tramo <span id="aiRoutineSegment">Plaza San Miguel → Puerta 3</span> | Transporte <span id="aiRoutineTransport">Bicicleta</span> (<strong id="aiRoutineCo2">+0.84 kg CO₂</strong>)</p>
+
+        <div class="button-row">
+          <button type="button" class="btn-green" id="btnAcceptRoutine">Aceptar</button>
+          <button type="button" class="btn-orange" id="btnEditRoutine" aria-expanded="false" aria-controls="editRoutineForm">Editar</button>
+        </div>
+      </div>
+
+      <!-- Formulario Inline Accesible para Editar Rutina -->
+      <form id="editRoutineForm" class="edit-routine-form" hidden>
+        <h3>Personalizar rutina ecológica</h3>
+        <div class="form-field">
+          <label for="editTimeInput">Horario de salida</label>
+          <input type="time" id="editTimeInput" value="07:15" required>
+        </div>
+        <div class="form-field">
+          <label for="editSegmentInput">Tramo o punto de partida</label>
+          <input type="text" id="editSegmentInput" value="Plaza San Miguel → Puerta 3" required>
+        </div>
+        <div class="form-field">
+          <label for="editTransportSelect">Medio de transporte sostenible</label>
+          <select id="editTransportSelect">
+            <option value="Bicicleta">Bicicleta (0 g CO₂/km)</option>
+            <option value="Caminata">Caminata (0 g CO₂/km)</option>
+            <option value="Bus + Caminata">Bus + Caminata (65 g CO₂/km)</option>
+            <option value="Scooter eléctrico">Scooter eléctrico (15 g CO₂/km)</option>
+          </select>
+        </div>
+        <div class="button-row">
+          <button type="submit" class="btn-green">Guardar cambios</button>
+          <button type="button" class="btn-outline" id="btnCancelEdit">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Productos eco-campus con switches accesibles -->
+    <section class="card" aria-labelledby="eco-products-heading">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 id="eco-products-heading" style="margin:0;">Productos eco-campus</h2>
+        <span class="badge-green" id="availableCounter">3 de 4 disponibles</span>
+      </div>
+      <p>Activa o desactiva la disponibilidad en tiempo real de los módulos de préstamo y tienda verde:</p>
+
+      <ul class="product-list">
+        <li class="product-item">
+          <div>
+            <strong>Botella Térmica de Acero (750 ml)</strong>
+            <div>Módulo Estudiantil Pabellón A</div>
+          </div>
+          <div class="switch-wrapper">
+            <button type="button" class="eco-switch" role="switch" aria-checked="true" aria-label="Disponibilidad de Botella Térmica de Acero"></button>
+            <span class="switch-status-label" style="color:var(--green-dark);">Disponible</span>
+          </div>
+        </li>
+
+        <li class="product-item">
+          <div>
+            <strong>Kit de Cubiertos de Bambú</strong>
+            <div>Comedor Universitario Central</div>
+          </div>
+          <div class="switch-wrapper">
+            <button type="button" class="eco-switch" role="switch" aria-checked="true" aria-label="Disponibilidad de Kit de Cubiertos de Bambú"></button>
+            <span class="switch-status-label" style="color:var(--green-dark);">Disponible</span>
+          </div>
+        </li>
+
+        <li class="product-item">
+          <div>
+            <strong>Poncho Impermeable para Ciclistas</strong>
+            <div>Estación Bici-Campus Puerta 3</div>
+          </div>
+          <div class="switch-wrapper">
+            <button type="button" class="eco-switch" role="switch" aria-checked="false" aria-label="Disponibilidad de Poncho Impermeable para Ciclistas"></button>
+            <span class="switch-status-label" style="color:var(--text-muted);">Agotado</span>
+          </div>
+        </li>
+
+        <li class="product-item">
+          <div>
+            <strong>Candado U-Lock de Alta Seguridad</strong>
+            <div>Estación Bici-Campus Puerta 3</div>
+          </div>
+          <div class="switch-wrapper">
+            <button type="button" class="eco-switch" role="switch" aria-checked="true" aria-label="Disponibilidad de Candado U-Lock de Alta Seguridad"></button>
+            <span class="switch-status-label" style="color:var(--green-dark);">Disponible</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 5. Barra de Navegación Inferior Fija -->
+  <nav class="bottom-nav" aria-label="Navegación rápida inferior">
+    <div class="bottom-nav-inner">
+      <a href="estudiante.html" class="bottom-nav-link" aria-current="page">Estudiante</a>
+      <a href="docente.html" class="bottom-nav-link">Docente</a>
+      <a href="administrativos.html" class="bottom-nav-link">Administrativos</a>
+    </div>
+  </nav>
+
+  <!-- Modal Perfil -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="profileModalTitle">Perfil Universitario — Estudiante</h2>
+        <button type="button" class="btn-header" id="btnCloseProfile" aria-label="Cerrar ventana de perfil">Cerrar</button>
+      </div>
+      <p><strong>Nombre:</strong> Valeria Quispe Huamán</p>
+      <p><strong>Código institucional:</strong> 20231489</p>
+      <p><strong>Unidad / Campus:</strong> Facultad de Ingeniería Ambiental — Campus Lima</p>
+      <p><strong>Impacto ecológico acumulado:</strong> 18.4 kg CO₂ ahorrados este semestre</p>
+      <div class="button-row">
+        <button type="button" class="btn-green" id="btnConfirmProfile">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Salir -->
+  <div class="modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="logoutModalTitle">Cerrar sesión en Ecohuellero Perú</h2>
+        <button type="button" class="btn-header" id="btnCloseLogout" aria-label="Cancelar cierre de sesión">Cerrar</button>
+      </div>
+      <p>¿Deseas finalizar tu sesión actual como <strong>Valeria Quispe Huamán</strong> (Estudiante)? Tu progreso ecológico guardado permanecerá seguro.</p>
+      <div class="button-row">
+        <button type="button" class="btn-orange" id="btnConfirmLogout">Confirmar salida</button>
+        <button type="button" class="btn-outline" id="btnCancelLogout">Continuar en la plataforma</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function initCommonModals() {
+      const profileModal = document.getElementById('profileModal');
+      const logoutModal = document.getElementById('logoutModal');
+      const btnOpenProfile = document.getElementById('btnOpenProfile');
+      const btnOpenLogout = document.getElementById('btnOpenLogout');
+      let lastTrigger = null;
+
+      function openDialog(dialog, trigger) {
+        lastTrigger = trigger;
+        dialog.hidden = false;
+        const focusable = dialog.querySelector('button');
+        if (focusable) focusable.focus();
+      }
+
+      function closeDialog(dialog) {
+        dialog.hidden = true;
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      btnOpenProfile.addEventListener('click', () => openDialog(profileModal, btnOpenProfile));
+      document.getElementById('btnCloseProfile').addEventListener('click', () => closeDialog(profileModal));
+      document.getElementById('btnConfirmProfile').addEventListener('click', () => closeDialog(profileModal));
+
+      btnOpenLogout.addEventListener('click', () => openDialog(logoutModal, btnOpenLogout));
+      document.getElementById('btnCloseLogout').addEventListener('click', () => closeDialog(logoutModal));
+      document.getElementById('btnCancelLogout').addEventListener('click', () => closeDialog(logoutModal));
+      document.getElementById('btnConfirmLogout').addEventListener('click', () => {
+        closeDialog(logoutModal);
+        const live = document.getElementById('globalLiveRegion');
+        if (live) {
+          live.textContent = 'Sesión cerrada correctamente. Gracias por reducir tu huella de carbono en Ecohuellero Perú.';
+        }
+      });
+
+      [profileModal, logoutModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeDialog(modal);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!profileModal.hidden) closeDialog(profileModal);
+          if (!logoutModal.hidden) closeDialog(logoutModal);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function initStudentPage() {
+      const live = document.getElementById('globalLiveRegion');
+      function announce(msg) {
+        live.textContent = msg;
+      }
+
+      // 1. Toggle análisis de rutas
+      const btnToggleAnalysis = document.getElementById('btnToggleAnalysis');
+      const analysisPanel = document.getElementById('routeAnalysisPanel');
+      const analysisChevron = document.getElementById('analysisChevron');
+
+      btnToggleAnalysis.addEventListener('click', () => {
+        const expanded = btnToggleAnalysis.getAttribute('aria-expanded') === 'true';
+        btnToggleAnalysis.setAttribute('aria-expanded', String(!expanded));
+        analysisPanel.hidden = expanded;
+        analysisChevron.innerHTML = expanded ? '&#9660;' : '&#9650;';
+        announce(expanded ? 'Panel de análisis de movilidad cerrado.' : 'Panel de análisis desplegado con 3 opciones ecológicas.');
+      });
+
+      // Selección de ruta desde comparador
+      const routeButtons = document.querySelectorAll('.btn-select-route');
+      routeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.route-option-card').forEach((card) => card.classList.remove('selected'));
+          btn.closest('.route-option-card').classList.add('selected');
+
+          document.getElementById('recRouteMode').textContent = btn.dataset.mode;
+          document.getElementById('recRouteOrigin').textContent = btn.dataset.origin;
+          document.getElementById('recRouteDistTime').textContent = btn.dataset.dist + ' — ' + btn.dataset.time;
+          document.getElementById('recRouteCo2').textContent = btn.dataset.co2;
+          announce('Ruta recomendada actualizada a: ' + btn.dataset.mode + ' con ahorro de ' + btn.dataset.co2 + '.');
+        });
+      });
+
+      // 2. IA sugiere rutinas diarias (con localStorage)
+      const routines = [
+        {
+          text: 'Salir a las 07:15 AM desde Plaza San Miguel usando la ciclovía Av. Universitaria para evitar hora punta.',
+          time: '07:15',
+          segment: 'Plaza San Miguel → Puerta 3',
+          transport: 'Bicicleta',
+          co2: 0.84
+        },
+        {
+          text: 'Caminar 25 minutos en grupo estudiantil desde Parque Las Leyendas por sendero arbolado hasta Pabellón Central.',
+          time: '07:30',
+          segment: 'Parque Las Leyendas → Pabellón Central',
+          transport: 'Caminata',
+          co2: 0.61
+        },
+        {
+          text: 'Tomar el bus alimentador universitario a las 07:40 AM y completar los últimos 800 metros a pie.',
+          time: '07:40',
+          segment: 'Estación Corredor → Puerta Principal',
+          transport: 'Bus + Caminata',
+          co2: 0.56
+        }
+      ];
+      let routineIdx = 0;
+      let storedCo2 = parseFloat(localStorage.getItem('ecohuellero_student_co2') || '18.4');
+      const co2Display = document.getElementById('studentCo2Total');
+      co2Display.textContent = storedCo2.toFixed(1) + ' kg CO₂';
+
+      function renderRoutine(r) {
+        document.getElementById('aiRoutineText').textContent = r.text;
+        document.getElementById('aiRoutineTime').textContent = r.time;
+        document.getElementById('aiRoutineSegment').textContent = r.segment;
+        document.getElementById('aiRoutineTransport').textContent = r.transport;
+        document.getElementById('aiRoutineCo2').textContent = '+' + r.co2.toFixed(2) + ' kg CO₂';
+      }
+
+      document.getElementById('btnNextAiRoutine').addEventListener('click', () => {
+        routineIdx = (routineIdx + 1) % routines.length;
+        renderRoutine(routines[routineIdx]);
+        announce('Nueva sugerencia de rutina diaria cargada.');
+      });
+
+      document.getElementById('btnAcceptRoutine').addEventListener('click', () => {
+        const current = routines[routineIdx];
+        storedCo2 += current.co2;
+        localStorage.setItem('ecohuellero_student_co2', storedCo2.toFixed(2));
+        co2Display.textContent = storedCo2.toFixed(1) + ' kg CO₂';
+        announce('Rutina aceptada. Se sumaron ' + current.co2.toFixed(2) + ' kg de CO₂ a tu ahorro acumulado (' + storedCo2.toFixed(1) + ' kg CO₂).');
+      });
+
+      const editForm = document.getElementById('editRoutineForm');
+      const btnEdit = document.getElementById('btnEditRoutine');
+      btnEdit.addEventListener('click', () => {
+        const isOpen = !editForm.hidden;
+        editForm.hidden = isOpen;
+        btnEdit.setAttribute('aria-expanded', String(!isOpen));
+        if (!isOpen) {
+          document.getElementById('editTimeInput').value = routines[routineIdx].time;
+          document.getElementById('editSegmentInput').value = routines[routineIdx].segment;
+          document.getElementById('editTransportSelect').value = routines[routineIdx].transport;
+          document.getElementById('editTimeInput').focus();
+        }
+      });
+
+      document.getElementById('btnCancelEdit').addEventListener('click', () => {
+        editForm.hidden = true;
+        btnEdit.setAttribute('aria-expanded', 'false');
+        btnEdit.focus();
+      });
+
+      editForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newTime = document.getElementById('editTimeInput').value;
+        const newSegment = document.getElementById('editSegmentInput').value.trim();
+        const newTransport = document.getElementById('editTransportSelect').value;
+        routines[routineIdx].time = newTime;
+        routines[routineIdx].segment = newSegment;
+        routines[routineIdx].transport = newTransport;
+        routines[routineIdx].text = 'Rutina personalizada: salir a las ' + newTime + ' por ' + newSegment + ' en ' + newTransport + '.';
+        renderRoutine(routines[routineIdx]);
+        editForm.hidden = true;
+        btnEdit.setAttribute('aria-expanded', 'false');
+        announce('Rutina ecológica personalizada guardada correctamente.');
+      });
+
+      // 3. Interruptores Productos Eco-Campus
+      const switches = document.querySelectorAll('.eco-switch');
+      const availableCounter = document.getElementById('availableCounter');
+
+      function updateAvailableCount() {
+        const total = switches.length;
+        let available = 0;
+        switches.forEach((sw) => {
+          if (sw.getAttribute('aria-checked') === 'true') available++;
+        });
+        availableCounter.textContent = available + ' de ' + total + ' disponibles';
+      }
+
+      switches.forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const isChecked = sw.getAttribute('aria-checked') === 'true';
+          const nextState = !isChecked;
+          sw.setAttribute('aria-checked', String(nextState));
+          const label = sw.parentElement.querySelector('.switch-status-label');
+          label.textContent = nextState ? 'Disponible' : 'Agotado';
+          label.style.color = nextState ? 'var(--green-dark)' : 'var(--text-muted)';
+          updateAvailableCount();
+          announce(sw.getAttribute('aria-label') + ': ' + (nextState ? 'Disponible' : 'Agotado') + '.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
